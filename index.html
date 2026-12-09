@@ -1349,6 +1349,8 @@ function start(){
   var h = location.hash.replace("#","");
   showTab(TABS.indexOf(h) >= 0 ? h : (S.meta.setup ? "weight" : "goal"));
   if (!S.meta.setup) setTimeout(openBubble, 600);
+  // 브라우저가 저장 공간이 부족할 때 기록을 지우지 않도록 '영구 저장'을 요청
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(function(ok){ if (!ok) navigator.storage.persist(); }).catch(function(){}); } catch(e){}
   checkReminders(); setInterval(checkReminders, 30000);
   document.addEventListener("visibilitychange", function(){ if (!document.hidden) { checkReminders(); render(curTab); buddyDraw(); } });
 }
